@@ -1,0 +1,34 @@
+$ yum install boost-devel fuse fuse-devel rlog-devel
+
+$ curl -O http://www.cmake.org/files/v3.3/cmake-3.3.0-Linux-x86_64.tar.gz
+$ tar xvfz ./cmake-3.3.0-Linux-x86_64.tar.gz
+$ mv cmake-3.3.0-Linux-x86_64 /opt/
+$ export PATH=$PATH:/opt/cmake-3.3.0-Linux-x86_6/bin
+
+$ curl -O http://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.5.tar.gz
+$ tar xvfz ./gettext-0.19.5.tar.gz
+$ cd ./gettext-0.19.5
+$./configure
+$ make
+$ make install
+
+$ curl -O http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
+$ tar xvfz ./autoconf-2.69.tar.gz
+$ cd ./autoconf-2.69
+$ ./configure
+$ make
+$ make install
+
+$ cd /etc/yum.repos.d
+$ wget http://people.centos.org/tru/devtools-1.1/devtools-1.1.repo 
+$ yum --enablerepo=testing-1.1-devtools-6 install devtoolset-1.1-gcc devtoolset-1.1-gcc-c++
+$ export CC=/opt/centos/devtoolset-1.1/root/usr/bin/gcc
+$ export CXX=/opt/centos/devtoolset-1.1/root/usr/bin/g++
+
+$ curl -O https://github.com/vgough/encfs/releases/download/v1.8.1/encfs-1.8.1.tar.gz
+$ tar xvfz ./encfs-1.8.1.tar.gz
+$ cd ./encfs-1.8.1.tar.gz
+$ autoreconf -if
+$ ./configure
+$ make
+$ make install
